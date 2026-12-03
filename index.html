@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>איך קוראים לנו מעכשיו? הצבעה על שם חדש לשבלולים</title>
+<meta property="og:title" content="בוחרים שם חדש לשבלולים 🐌">
+<meta property="og:description" content="מציעים רעיון, מצביעים, ובסוף יש לנו שם.">
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#2b2a33;--muted:#7a7684;--main:#ff7a45;--main2:#ffb347;--green:#3bb273;--line:#f0e3cf}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,var(--main),var(--main2));color:#fff;text-align:center;padding:36px 16px 56px}
+header h1{margin:0 0 6px;font-size:clamp(26px,6vw,42px)}
+header p{margin:0;opacity:.95;font-size:18px}
+.snail{font-size:54px;display:inline-block;animation:crawl 4s ease-in-out infinite}
+@keyframes crawl{0%,100%{transform:translateX(-14px)}50%{transform:translateX(14px)}}
+main{max-width:720px;margin:-34px auto 40px;padding:0 14px}
+.card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px rgba(80,50,10,.08)}
+.card h2{margin:0 0 10px;font-size:20px}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:15px}
+input[type=text]{width:100%;padding:12px 14px;font-size:17px;border:2px solid var(--line);border-radius:12px;font-family:inherit;background:#fffdf9}
+input[type=text]:focus{outline:none;border-color:var(--main)}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:12px;font-size:16px;font-weight:700}
+.primary{background:var(--main);color:#fff;padding:12px 20px;margin-top:12px;width:100%}
+.primary:disabled{opacity:.6}
+.hint{color:var(--muted);font-size:14px;margin-top:6px}
+.idea{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.idea:first-of-type{border-top:0}
+.rank{font-size:22px;width:34px;text-align:center}
+.info{flex:1;min-width:0}
+.name{font-size:20px;font-weight:700;word-break:break-word}
+.by{color:var(--muted);font-size:13px}
+.voters{color:var(--muted);font-size:13px;margin-top:2px;word-break:break-word}
+.bar{height:6px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#7bdc9f)}
+.votebox{text-align:center;min-width:76px}
+.count{font-size:24px;font-weight:800;line-height:1}
+.votebtn{background:var(--green);color:#fff;padding:8px 14px;margin-top:6px}
+.mine{background:#e5f7ec;color:#1d7a48;padding:8px 10px;margin-top:6px;border-radius:12px;font-size:14px;font-weight:700}
+.msg{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px;display:none}
+.msg.ok{display:block;background:#e5f7ec;color:#1d7a48}
+.msg.err{display:block;background:#fde8e6;color:#b3261e}
+.empty{color:var(--muted);text-align:center;padding:18px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 30px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;padding:0 2px 16px}.gallery img{width:100%;height:110px;object-fit:cover;border-radius:14px;box-shadow:0 4px 14px rgba(80,50,10,.18);transform:rotate(-1.2deg)}.gallery img:nth-child(even){transform:rotate(1.2deg)}
+</style>
+</head>
+<body>
+<header>
+  <div class="snail">🐌</div>
+  <h1>בוחרים שם חדש לשבלולים</h1>
+  <p>קודם מציעים, אחר כך מצביעים. קול אחד לכל אחד.</p>
+</header>
+<main>
+  <div class="gallery"><img src="p1.jpg" alt="" loading="lazy"><img src="p2.jpg" alt="" loading="lazy"><img src="p3.jpg" alt="" loading="lazy"><img src="p4.jpg" alt="" loading="lazy"><img src="p5.jpg" alt="" loading="lazy"><img src="p6.jpg" alt="" loading="lazy"><img src="p7.jpg" alt="" loading="lazy"><img src="p8.jpg" alt="" loading="lazy"><img src="p9.jpg" alt="" loading="lazy"><img src="p10.jpg" alt="" loading="lazy"><img src="p11.jpg" alt="" loading="lazy"><img src="p12.jpg" alt="" loading="lazy"><img src="p13.jpg" alt="" loading="lazy"><img src="p14.jpg" alt="" loading="lazy"><img src="p15.jpg" alt="" loading="lazy"></div>
+  <section class="card">
+    <h2>1. מי אתם?</h2>
+    <label for="me">השם שלכם (חובה, גם להצעה וגם להצבעה)</label>
+    <input id="me" type="text" maxlength="40" placeholder="שם ושם משפחה / כינוי שכולם מכירים" autocomplete="name">
+    <div class="hint">ההצבעות גלויות לכולם, כך שרואים מי הצביע למה.</div>
+  </section>
+
+  <section class="card">
+    <h2>2. הציעו שם</h2>
+    <label for="idea">רעיון לשם</label>
+    <input id="idea" type="text" maxlength="60" placeholder="למשל: הקוצים של הקיפוד">
+    <button class="primary" id="addBtn">שליחת הצעה</button>
+    <div id="addMsg" class="msg"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. מצביעים <span id="total" class="by"></span></h2>
+    <div id="list"><div class="empty">טוען...</div></div>
+    <div id="voteMsg" class="msg"></div>
+  </section>
+</main>
+<footer>אפשר להצביע פעם אחת בלבד. אין אפשרות לשנות הצבעה.</footer>
+
+<script>
+const SB="https://hviqzlhjmakoqjejtxea.supabase.co/rest/v1";
+const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2aXF6bGhqbWFrb3FqZWp0eGVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTMwMTEsImV4cCI6MjExMTg4OTAxMX0.wNbznD5ffGAf0l_JR0wkpohpSf85IS76OHwt93zvJjk";
+const H={apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"};
+const $=id=>document.getElementById(id);
+const norm=s=>s.trim().replace(/\s+/g," ");
+const key=s=>norm(s).toLowerCase();
+let ideas=[],votes=[];
+
+$("me").value=localStorage.getItem("me")||"";
+$("me").addEventListener("input",()=>{localStorage.setItem("me",$("me").value);render()});
+
+function show(id,type,text){const e=$(id);e.className="msg "+type;e.textContent=text}
+function clear(id){$(id).className="msg"}
+
+async function load(){
+  try{
+    const [a,b]=await Promise.all([
+      fetch(SB+"/ideas?select=id,name,suggested_by&order=created_at.asc",{headers:H}).then(r=>r.json()),
+      fetch(SB+"/votes?select=idea_id,voter&order=created_at.asc",{headers:H}).then(r=>r.json())
+    ]);
+    if(!Array.isArray(a)||!Array.isArray(b))throw 0;
+    ideas=a;votes=b;render();
+  }catch(e){$("list").innerHTML='<div class="empty">לא הצלחנו לטעון. נסו לרענן.</div>'}
+}
+
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function render(){
+  const me=key($("me").value||"");
+  const myVote=me?votes.find(v=>key(v.voter)===me):null;
+  const by={};votes.forEach(v=>(by[v.idea_id]=by[v.idea_id]||[]).push(v.voter));
+  const rows=ideas.map(i=>({...i,n:(by[i.id]||[]).length,who:by[i.id]||[]}))
+    .sort((x,y)=>y.n-x.n||x.id-y.id);
+  const max=Math.max(1,...rows.map(r=>r.n));
+  $("total").textContent=votes.length?`(${votes.length} הצבעות)`:"";
+  if(!rows.length){$("list").innerHTML='<div class="empty">עדיין אין הצעות. תהיו הראשונים!</div>';return}
+  const medals=["🥇","🥈","🥉"];
+  $("list").innerHTML=rows.map((r,idx)=>{
+    let action;
+    if(myVote&&myVote.idea_id===r.id)action='<div class="mine">הקול שלך ✓</div>';
+    else if(myVote)action='';
+    else action=`<button class="votebtn" data-id="${r.id}">הצבעה</button>`;
+    return `<div class="idea"><div class="rank">${r.n&&idx<3?medals[idx]:"🐌"}</div>
+      <div class="info"><div class="name">${esc(r.name)}</div>
+      <div class="by">הוצע על ידי ${esc(r.suggested_by)}</div>
+      <div class="bar"><i style="width:${r.n/max*100}%"></i></div>
+      ${r.who.length?`<div class="voters">${r.who.map(esc).join(", ")}</div>`:""}</div>
+      <div class="votebox"><div class="count">${r.n}</div>${action}</div></div>`}).join("");
+  document.querySelectorAll(".votebtn").forEach(b=>b.onclick=()=>vote(+b.dataset.id));
+}
+
+async function vote(id){
+  clear("voteMsg");
+  const name=norm($("me").value);
+  if(!name){show("voteMsg","err","כתבו קודם את השם שלכם למעלה.");$("me").focus();window.scrollTo({top:0,behavior:"smooth"});return}
+  if(!confirm("להצביע? אי אפשר לשנות אחר כך."))return;
+  const r=await fetch(SB+"/votes",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({idea_id:id,voter:name})});
+  if(r.ok){show("voteMsg","ok","תודה, ההצבעה נקלטה!")}
+  else if(r.status===409){show("voteMsg","err","כבר הצבעת עם השם הזה. מותר קול אחד.")}
+  else show("voteMsg","err","משהו השתבש. נסו שוב.");
+  load();
+}
+
+$("addBtn").onclick=async()=>{
+  clear("addMsg");
+  const name=norm($("idea").value),me=norm($("me").value);
+  if(!me){show("addMsg","err","כתבו קודם את השם שלכם למעלה.");$("me").focus();return}
+  if(!name){show("addMsg","err","כתבו רעיון לשם.");return}
+  $("addBtn").disabled=true;
+  const r=await fetch(SB+"/ideas",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({name,suggested_by:me})});
+  $("addBtn").disabled=false;
+  if(r.ok){$("idea").value="";show("addMsg","ok","ההצעה נוספה! אפשר להצביע לה למטה.")}
+  else if(r.status===409){show("addMsg","err","השם הזה כבר הוצע.")}
+  else show("addMsg","err","משהו השתבש. נסו שוב.");
+  load();
+};
+$("idea").addEventListener("keydown",e=>{if(e.key==="Enter")$("addBtn").click()});
+load();setInterval(load,20000);
+</script>
+</body>
+</html>
