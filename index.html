@@ -38,6 +38,7 @@ button{font-family:inherit;cursor:pointer;border:0;border-radius:12px;font-size:
 .count{font-size:24px;font-weight:800;line-height:1}
 .votebtn{background:var(--green);color:#fff;padding:8px 14px;margin-top:6px}
 .mine{background:#e5f7ec;color:#1d7a48;padding:8px 10px;margin-top:6px;border-radius:12px;font-size:14px;font-weight:700}
+.unvotebtn{background:#fff;color:#b3261e;border:1px solid #e0b4b0;padding:6px 10px;margin-top:6px;font-size:13px}
 .msg{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px;display:none}
 .msg.ok{display:block;background:#e5f7ec;color:#1d7a48}
 .msg.err{display:block;background:#fde8e6;color:#b3261e}
@@ -117,7 +118,7 @@ function render(){
   const medals=["🥇","🥈","🥉"];
   $("list").innerHTML=rows.map((r,idx)=>{
     let action;
-    if(myVote&&myVote.idea_id===r.id)action='<div class="mine">הקול שלך ✓</div>';
+    if(myVote&&myVote.idea_id===r.id)action='<div class="mine">הקול שלך ✓</div><button class="unvotebtn">ביטול ההצבעה</button>';
     else if(myVote)action='';
     else action=`<button class="votebtn" data-id="${r.id}">הצבעה</button>`;
     return `<div class="idea"><div class="rank">${r.n&&idx<3?medals[idx]:"🐌"}</div>
@@ -127,13 +128,25 @@ function render(){
       ${r.who.length?`<div class="voters">${r.who.map(esc).join(", ")}</div>`:""}</div>
       <div class="votebox"><div class="count">${r.n}</div>${action}</div></div>`}).join("");
   document.querySelectorAll(".votebtn").forEach(b=>b.onclick=()=>vote(+b.dataset.id));
+  document.querySelectorAll(".unvotebtn").forEach(b=>b.onclick=unvote);
+}
+
+async function unvote(){
+  clear("voteMsg");
+  const name=norm($("me").value);
+  if(!name)return;
+  if(!confirm("לבטל את ההצבעה שלכם?"))return;
+  const r=await fetch(SB+"/rpc/withdraw_vote",{method:"POST",headers:H,body:JSON.stringify({voter_name:name})});
+  if(r.ok)show("voteMsg","ok","ההצבעה בוטלה. אפשר להצביע מחדש.");
+  else show("voteMsg","err","משהו השתבש. נסו שוב.");
+  load();
 }
 
 async function vote(id){
   clear("voteMsg");
   const name=norm($("me").value);
   if(!name){show("voteMsg","err","כתבו קודם את השם שלכם למעלה.");$("me").focus();window.scrollTo({top:0,behavior:"smooth"});return}
-  if(!confirm("להצביע? אי אפשר לשנות אחר כך."))return;
+  if(!confirm("להצביע? אפשר גם לבטל אחר כך."))return;
   const r=await fetch(SB+"/votes",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({idea_id:id,voter:name})});
   if(r.ok){show("voteMsg","ok","תודה, ההצבעה נקלטה!")}
   else if(r.status===409){show("voteMsg","err","כבר הצבעת עם השם הזה. מותר קול אחד.")}
