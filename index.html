@@ -150,7 +150,11 @@ $("addBtn").onclick=async()=>{
   const r=await fetch(SB+"/ideas",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify({name,suggested_by:me})});
   $("addBtn").disabled=false;
   if(r.ok){$("idea").value="";show("addMsg","ok","ההצעה נוספה! אפשר להצביע לה למטה.")}
-  else if(r.status===409){show("addMsg","err","השם הזה כבר הוצע.")}
+  else if(r.status===409){
+    let j={};try{j=await r.json()}catch(e){}
+    if((j.message||"").includes("ideas_one_per_person"))show("addMsg","err","כבר הצעת שם. מותר הצעה אחת לכל אחד.")
+    else show("addMsg","err","השם הזה כבר הוצע.")
+  }
   else show("addMsg","err","משהו השתבש. נסו שוב.");
   load();
 };
