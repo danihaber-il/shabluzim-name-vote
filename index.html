@@ -39,6 +39,9 @@ button{font-family:inherit;cursor:pointer;border:0;border-radius:12px;font-size:
 .votebtn{background:var(--green);color:#fff;padding:8px 14px;margin-top:6px}
 .mine{background:#e5f7ec;color:#1d7a48;padding:8px 10px;margin-top:6px;border-radius:12px;font-size:14px;font-weight:700}
 .unvotebtn{background:#fff;color:#b3261e;border:1px solid #e0b4b0;padding:6px 10px;margin-top:6px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #eee}
+th{color:#888;font-weight:700;font-size:13px}
 .msg{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px;display:none}
 .msg.ok{display:block;background:#e5f7ec;color:#1d7a48}
 .msg.err{display:block;background:#fde8e6;color:#b3261e}
@@ -75,8 +78,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 30px}
     <div id="list"><div class="empty">טוען...</div></div>
     <div id="voteMsg" class="msg"></div>
   </section>
+  <section class="card">
+    <h2>4. מי הצביע למה</h2>
+    <div id="vtable"><div class="empty">עדיין אין הצבעות.</div></div>
+  </section>
 </main>
-<footer>אפשר להצביע פעם אחת בלבד. אין אפשרות לשנות הצבעה.</footer>
+<footer>קול אחד לכל אחד, והצעה אחת לכל אחד. אפשר לבטל הצבעה ולהצביע מחדש. ההצבעות גלויות לכולם.</footer>
 
 <script>
 const SB="https://hviqzlhjmakoqjejtxea.supabase.co/rest/v1";
@@ -129,6 +136,8 @@ function render(){
       <div class="votebox"><div class="count">${r.n}</div>${action}</div></div>`}).join("");
   document.querySelectorAll(".votebtn").forEach(b=>b.onclick=()=>vote(+b.dataset.id));
   document.querySelectorAll(".unvotebtn").forEach(b=>b.onclick=unvote);
+  const nameOf={};ideas.forEach(i=>nameOf[i.id]=i.name);
+  $("vtable").innerHTML=votes.length?('<table><thead><tr><th>מצביע/ת</th><th>הצביע/ה ל</th></tr></thead><tbody>'+votes.slice().reverse().map(v=>`<tr><td>${esc(v.voter)}</td><td>${esc(nameOf[v.idea_id]||"(השם נמחק)")}</td></tr>`).join("")+"</tbody></table>"):'<div class="empty">עדיין אין הצבעות.</div>';
 }
 
 async function unvote(){
